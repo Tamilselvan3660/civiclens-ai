@@ -1,0 +1,73 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Signature Auth & Splash Gradients matching Reference Image #1 (Splash, Sign Up, Sign In) */
+.splash-gradient {
+  background: linear-gradient(155deg, #2b63d9 0%, #278ad2 48%, #15d2b3 100%);
+}
+
+.auth-header-bg {
+  background: linear-gradient(135deg, #2b5bd7 0%, #3b74e3 100%);
+}
+
+/* Report issue soft street/park atmospheric backdrop matching Reference #2 */
+.report-backdrop {
+  background:
+    linear-gradient(180deg, rgba(16, 42, 76, 0.36), rgba(22, 65, 92, 0.45)),
+    radial-gradient(circle at 20% 20%, rgba(126, 179, 132, 0.65), transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(103, 152, 194, 0.65), transparent 52%),
+    linear-gradient(160deg, #567963 0%, #4e6f7f 45%, #7f9a82 100%);
+}
+
+/* Subtle concentric pulse for Splash screen */
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.14;
+  }
+}
+
+.pulse-ring {
+  animation: pulseRing 3.4s ease-in-out infinite;
+}
+
+.pulse-ring-slow {
+  animation: pulseRing 4.6s ease-in-out infinite;
+}
+
+/* Leaflet map z-index hygiene inside sticky headers & modals */
+.leaflet-container {
+  z-index: 1;
+  font-family: inherit;
+}
+
+/* Thin clean scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+

@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "CivicLens AI REST API",
+    "description": "Complete MVP API collection for CivicLens AI (Auth, OTP, Citizen, Officer, Admin, Notifications, Public Tracking).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Public & Metadata",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/public/health" } },
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/public/categories" } },
+        { "name": "List Departments", "request": { "method": "GET", "url": "{{baseUrl}}/public/departments" } },
+        { "name": "Track Complaints (Public)", "request": { "method": "GET", "url": "{{baseUrl}}/complaints/track?q=" } },
+        { "name": "Track by Token ID", "request": { "method": "GET", "url": "{{baseUrl}}/complaints/track/RD-2026-100456" } },
+        { "name": "Similar Complaints", "request": { "method": "GET", "url": "{{baseUrl}}/complaints/similar/RD-2026-100456" } }
+      ]
+    },
+    {
+      "name": "Authentication & OTP",
+      "item": [
+        {
+          "name": "Register Citizen",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Priya Nair\",\n  \"email\": \"priya@example.com\",\n  \"phone\": \"+919876543210\",\n  \"password\": \"Strong@1234\",\n  \"confirmPassword\": \"Strong@1234\",\n  \"acceptTerms\": true\n}" }
+          }
+        },
+        {
+          "name": "Verify Registration OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/verify-otp",
+            "body": { "mode": "raw", "raw": "{\n  \"target\": \"priya@example.com\",\n  \"channel\": \"EMAIL\",\n  \"purpose\": \"REGISTRATION\",\n  \"otp\": \"123456\"\n}" }
+          }
+        },
+        {
+          "name": "Resend OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/resend-otp",
+            "body": { "mode": "raw", "raw": "{\n  \"target\": \"priya@example.com\",\n  \"channel\": \"EMAIL\",\n  \"purpose\": \"REGISTRATION\"\n}" }
+          }
+        },
+        {
+          "name": "Login (Password)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"citizen@civiclens.ai\",\n  \"password\": \"Citizen@12345\",\n  \"rememberMe\": true\n}" }
+          }
+        },
+        {
+          "name": "Request OTP Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/otp-login/request",
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"citizen@civiclens.ai\",\n  \"channel\": \"EMAIL\"\n}" }
+          }
+        },
+        {
+          "name": "Verify OTP Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/otp-login/verify",
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"citizen@civiclens.ai\",\n  \"channel\": \"EMAIL\",\n  \"otp\": \"123456\",\n  \"rememberMe\": true\n}" }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"citizen@civiclens.ai\",\n  \"channel\": \"EMAIL\"\n}" }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/reset-password",
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"citizen@civiclens.ai\",\n  \"channel\": \"EMAIL\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"NewPass@1234\",\n  \"confirmPassword\": \"NewPass@1234\"\n}" }
+          }
+        },
+        { "name": "Get Current User", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout (Revoke JWT)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Citizen Complaints",
+      "item": [
+        {
+          "name": "Create Complaint",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/complaints",
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Large Pothole Near Station Road\",\n  \"description\": \"Deep crater causing traffic jam and safety hazard.\",\n  \"categoryId\": 1,\n  \"departmentId\": 1,\n  \"district\": \"Central Delhi\",\n  \"address\": \"Station Road, Gate 2\",\n  \"latitude\": 28.6139,\n  \"longitude\": 77.2090,\n  \"priority\": \"HIGH\"\n}" }
+          }
+        },
+        { "name": "My Complaints", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/complaints/my" } },
+        { "name": "My Stats", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/complaints/my/stats" } },
+        { "name": "Get Complaint Detail", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/complaints/1" } }
+      ]
+    },
+    {
+      "name": "Officer",
+      "item": [
+        { "name": "Assigned Complaints", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/officer/complaints" } },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/officer/complaints/1/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"remarks\": \"Field team dispatched to repair the pothole.\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Statistics", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/stats" } },
+        { "name": "All Complaints", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/complaints" } },
+        {
+          "name": "Assign Officer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/admin/complaints/1/assign",
+            "body": { "mode": "raw", "raw": "{\n  \"officerId\": 2,\n  \"notes\": \"Please prioritize within 24 hours.\"\n}" }
+          }
+        },
+        { "name": "List Officers", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/officers" } },
+        { "name": "List Citizens", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/citizens" } }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        { "name": "List Notifications", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/notifications" } },
+        { "name": "Unread Count", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/notifications/unread-count" } },
+        { "name": "Mark All Read", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/notifications/read-all" } }
+      ]
+    }
+  ]
+}
+
